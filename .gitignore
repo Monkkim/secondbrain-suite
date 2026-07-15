@@ -1,0 +1,18 @@
+# 세션/에이전트 상태 (session_id, transcript 경로, 비용 정보 포함)
+.omc/
+.claude/
+
+# 시크릿
+.env
+.env.*
+!.env.example
+*.pem
+*credentials*
+
+# 의존성 / 빌드 산출물
+node_modules/
+dist/
+build/
+
+# OS
+.DS_Store

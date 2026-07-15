@@ -1,0 +1,9 @@
+{
+  "name": "secondbrain-suite",
+  "version": "0.1.0",
+  "description": "한국어 세컨드브레인(Obsidian 볼트) 온보딩, MCP 연결, 볼트 최적화, 오퍼레이터 배포를 위한 스킬 모음 플러그인",
+  "author": {
+    "name": "Michael"
+  },
+  "keywords": ["obsidian", "second-brain", "vault", "relay", "korean", "personal-os"]
+}
