@@ -8,8 +8,8 @@
 |---|---|
 | `skills/secondbrain-setup` | 1인 사업가·크리에이터를 위한 세컨드브레인(Personal OS) 온보딩 셋업. 심층 인터뷰를 통해 Context/Projects/Daily/raw/Wiki 5개 폴더 구조를 생성 |
 | `skills/os-mcp` | Relay MCP 서버를 사용자의 Railway 계정에 배포해 Claude가 옵시디언 볼트를 읽고 쓸 수 있게 연결 |
-| `skills/os-optimizer-kr` | 한국어 마크다운 볼트 전용 감사·최적화 스킬. 9개 프레임워크(F1~F9)로 볼트 구조와 문서를 점검하고 구체적 수정안을 제시 |
-| `skills/vault-operator-kr` | 다른 사람(팀원, 고객)의 볼트에 맞춰 개인화된 "볼트 오퍼레이터" 프롬프트를 자동 생성하고 스케줄까지 걸어주는 빌더 |
+| `skills/weekly-lint` | 주간 볼트 린트. 한국어 마크다운 볼트 전용 감사·최적화 스킬로, 9개 프레임워크(F1~F9)로 볼트 구조와 문서를 점검하고 구체적 수정안을 제시 |
+| `skills/vault-daily-tracking` | 볼트 데일리 트래킹. 다른 사람(팀원, 고객)의 볼트에 맞춰 데일리 노트를 자동으로 유지하는 "볼트 오퍼레이터" 프롬프트를 생성하고 스케줄까지 걸어주는 빌더 |
 
 ## 설치
 

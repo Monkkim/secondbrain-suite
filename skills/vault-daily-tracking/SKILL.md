@@ -1,6 +1,6 @@
 ---
-name: vault-operator-kr
-description: 세컨드브레인(Obsidian 스타일 마크다운 볼트)을 실시간으로 유지보수하는 "볼트 오퍼레이터"를 그 사람의 볼트·Slack ID·Google Calendar·Gmail·Notion·Google Drive에 맞춰 자동으로 세팅하고 스케줄까지 걸어주는 한글 빌더 스킬. 사용자 본인이 아니라 다른 사람(팀원, 고객, 다른 세컨드브레인 소유자)에게 이 자동화를 나눠줄 때 사용한다. 대상자의 볼트에서 CLAUDE.md/Context를 읽어 이름·브랜드·프로젝트를 자동 추론하고, 연결된 커넥터를 라이브로 프로브해 활성/비활성을 판단한 뒤, 캐던스·DM수신자·예산 같은 나머지 정보만 물어보고, 개인화된 오퍼레이터 프롬프트를 그 사람의 볼트에 저장하고 schedule 스킬로 자동 실행을 건다. "실시간 수집 스킬 설치해줘", "볼트 오퍼레이터 세팅해줘", "이 스킬 다른 사람 볼트에 맞게 설정해줘", "vault-operator-kr 셋업" 같은 요청에서 반드시 이 스킬을 사용한다.
+name: vault-daily-tracking
+description: 세컨드브레인(Obsidian 스타일 마크다운 볼트)을 실시간으로 유지보수하는 "볼트 오퍼레이터"를 그 사람의 볼트·Slack ID·Google Calendar·Gmail·Notion·Google Drive에 맞춰 자동으로 세팅하고 스케줄까지 걸어주는 한글 빌더 스킬. 사용자 본인이 아니라 다른 사람(팀원, 고객, 다른 세컨드브레인 소유자)에게 이 자동화를 나눠줄 때 사용한다. 대상자의 볼트에서 CLAUDE.md/Context를 읽어 이름·브랜드·프로젝트를 자동 추론하고, 연결된 커넥터를 라이브로 프로브해 활성/비활성을 판단한 뒤, 캐던스·DM수신자·예산 같은 나머지 정보만 물어보고, 개인화된 오퍼레이터 프롬프트를 그 사람의 볼트에 저장하고 schedule 스킬로 자동 실행을 건다. "실시간 수집 스킬 설치해줘", "볼트 오퍼레이터 세팅해줘", "이 스킬 다른 사람 볼트에 맞게 설정해줘", "vault-daily-tracking 셋업", "데일리 트래킹 세팅해줘" 같은 요청에서 반드시 이 스킬을 사용한다.
 ---
 
 # Vault Operator 빌더 (한글판)
@@ -9,8 +9,8 @@ description: 세컨드브레인(Obsidian 스타일 마크다운 볼트)을 실�
 **만들어주는 빌더**다. 실행하면 대상자의 볼트와 커넥터에 맞춰 개인화된 오퍼레이터 프롬프트를
 그 사람의 볼트 안에 생성하고, 자동 실행 스케줄까지 걸어준다.
 
-렌더된 오퍼레이터는 데일리·프로젝트 노트뿐 아니라 **폴더 인덱스 파일을 os-optimizer F9 형식으로
-매 실행 순환 유지**한다. 덕분에 대상자가 os-optimizer를 따로 돌리지 않아도 볼트가 상시 감사 통과
+렌더된 오퍼레이터는 데일리·프로젝트 노트뿐 아니라 **폴더 인덱스 파일을 weekly-lint F9 형식으로
+매 실행 순환 유지**한다. 덕분에 대상자가 weekly-lint를 따로 돌리지 않아도 볼트가 상시 감사 통과
 상태(발견가능성 체인 유지, frontmatter·em dash·시그니처 정합)로 유지된다. 코호트 배포처럼 여러
 볼트에 같은 품질을 보장해야 할 때 특히 유효하다.
 
@@ -34,7 +34,7 @@ description: 세컨드브레인(Obsidian 스타일 마크다운 볼트)을 실�
   포함, 약 350줄).
 - `references/connector-fragments-kr.md` — 커넥터별 스플라이스 블록(Slack/Calendar/Gmail/Notion/
   Drive/Firecrawl, Wiki 파이프라인, 프로젝트 README 단계).
-- `references/os-optimizer-alignment-kr.md` — 오퍼레이터 노트를 os-optimizer 감사에 상시 통과시키기
+- `references/weekly-lint-alignment-kr.md` — 오퍼레이터 노트를 weekly-lint 감사에 상시 통과시키기
   위한 형식 계약(frontmatter 스키마, 폴더 인덱스 형식, 조율 포인트). 대상자 `CLAUDE.md` 시드 기준.
 - `references/example-filled-michael.md` — 참고용 완성 예시(그대로 쓰지 않음, 위 안내 참고).
 
@@ -55,7 +55,7 @@ Phase 2(렌더링)를 시작하기 전에 위 두 참조 파일(템플릿 + 프�
    시스템(있으면 `raw/`→`Wiki/` 파이프라인 존재로 판단) 여부를 뽑아낸다. **폴더 인덱스
    컨벤션**도 확인한다: 폴더별 인덱스 파일명이 `README.md`/`Plot.md`/`index.md` 중 무엇인지
    (`Glob`으로 실제 인덱스 파일을 찾아 확인). 명시가 없으면 `README.md`를 기본값으로 캐시한다.
-   렌더된 오퍼레이터는 이 컨벤션으로 os-optimizer F9 형식의 폴더 인덱스를 매 실행 유지한다.
+   렌더된 오퍼레이터는 이 컨벤션으로 weekly-lint F9 형식의 폴더 인덱스를 매 실행 유지한다.
 4. **`Context/`의 파일들을 읽는다.** 있는 것만:
    - `Context/me.md` — 소유자 이름, 역할 → `{{OWNER_NAME}}`
    - `Context/business.md` / `Context/brand.md` — 브랜드/조직명 → `{{BRAND_NAME}}` (없으면
@@ -85,7 +85,7 @@ Phase 2(렌더링)를 시작하기 전에 위 두 참조 파일(템플릿 + 프�
 > - 활성 프로젝트: `{count}`개
 > - Wiki/raw 파이프라인: {있음 | 없음}
 > - 폴더 인덱스 컨벤션: `{README.md | Plot.md | index.md | 없음 → README.md 기본값}`
-> - os-optimizer 정합 컨벤션: {CLAUDE.md에 있음 | 없음 → 시드 권장}
+> - weekly-lint 정합 컨벤션: {CLAUDE.md에 있음 | 없음 → 시드 권장}
 > - 오퍼레이터 경로(제안): `{{OPERATOR_BASE_PATH}}`
 >
 > 바꿀 게 있나요? (필드 이름을 말하거나, "이대로 좋다"고 하면 계속 진행합니다.)
@@ -251,7 +251,7 @@ Slack이 비활성이면 이 질문을 건너뛴다.
   돌아야 파일 경로가 맞는다.
 - **프롬프트** — `"오퍼레이터를 실행하라. {{VAULT_ROOT}}{{OPERATOR_BASE_PATH}}operator-prompt.md를
   읽고 그대로 정확히 실행하라. 한 번의 실행 = 하나의 리포트. 끝나면 멈춘다."`
-- **트리거 이름** — `{{OPERATOR_HANDLE}}-{{CADENCE_TAG}}` (슬러그화, 예: `vault-operator-kr-daily2x`).
+- **트리거 이름** — `{{OPERATOR_HANDLE}}-{{CADENCE_TAG}}` (슬러그화, 예: `vault-daily-tracking-daily2x`).
 - **설명** — `"{{OPERATOR_NAME}} — {{CADENCE_HUMAN}}"`.
 
 `schedule` 스킬이 타임존 확인, cron 재확인 등 자체 확인 절차를 진행하게 둔다. 그 스킬이 설치돼

@@ -206,7 +206,7 @@ CLAUDE.md 컨벤션은 캐시해두고, 다시 읽거나 수정하지 않는다.
 
 - 고아 노트(들어오는 위키링크 없음) → 부모를 제안하거나 플래그.
 - 폴더 인덱스 누락 또는 stale(인덱스의 자식 목록이 실제 `Glob` 결과와 불일치) → 아래 **6.5 폴더
-  인덱스 스윕**에서 os-optimizer F9 형식으로 재생성.
+  인덱스 스윕**에서 weekly-lint F9 형식으로 재생성.
 - Frontmatter 드리프트(`type`, `status`, `tags`, `project` 누락) → 안전하게 고치거나 플래그.
 - `[[위키링크]]`여야 하는데 평문으로 된 엔티티 참조 → 변환.
 - 볼트 콘텐츠 어디든 있는 em dash → CLAUDE.md 규칙에 따라 교체.
@@ -221,11 +221,11 @@ CLAUDE.md 컨벤션은 캐시해두고, 다시 읽거나 수정하지 않는다.
 
 상한: 실행당 자동 수정 {{BUDGET_HOUSEKEEPING}}건. 그 이상은 `## Housekeeping Queue`에 추가.
 
-### 6.5 폴더 인덱스 스윕 (순환식, os-optimizer F9 형식)
+### 6.5 폴더 인덱스 스윕 (순환식, weekly-lint F9 형식)
 
 세컨드브레인의 발견가능성(discoverability)은 **root CLAUDE.md → 라우팅 → 폴더 인덱스 → 파일**
 체인으로 유지된다. 이 오퍼레이터는 그 체인의 마지막 칸, 즉 **폴더 인덱스 파일**을 매 실행
-순환식으로 최신 상태로 유지한다. 이렇게 하면 os-optimizer를 따로 돌리지 않아도 볼트가 상시
+순환식으로 최신 상태로 유지한다. 이렇게 하면 weekly-lint를 따로 돌리지 않아도 볼트가 상시
 감사 통과 상태로 유지된다.
 
 대상 선정:
@@ -240,7 +240,7 @@ CLAUDE.md 컨벤션은 캐시해두고, 다시 읽거나 수정하지 않는다.
 처리량: 6절 하우스키핑과 예산을 공유한다. 실행당 자동 수정 {{BUDGET_HOUSEKEEPING}}건 안에서
 순환 처리하고, 남은 폴더는 `## Housekeeping Queue`에 넣어 다음 실행으로 넘긴다.
 
-폴더 인덱스는 3절에서 캐시한 인덱스 파일명으로, 아래 형식으로 생성/갱신한다(os-optimizer F9와
+폴더 인덱스는 3절에서 캐시한 인덱스 파일명으로, 아래 형식으로 생성/갱신한다(weekly-lint F9와
 정합. 구분자는 em dash가 아니라 `:`를 쓴다):
 
 ```markdown
@@ -348,7 +348,7 @@ date: {YYYY-MM-DD}
 - 최소한의 편집만. 덮어쓰지 않고 병합한다.
 - 실행당 예산을 지킨다. 초과 작업은 다음 실행을 위한 큐로 보낸다.
 - 오퍼레이터는 **세컨드브레인 전체**를 책임진다. 하우스키핑은 설계상 실행마다 순환한다.
-- **폴더 인덱스는 os-optimizer F9 형식을 지킨다.** frontmatter는 `status` / `type: folder-index`
+- **폴더 인덱스는 weekly-lint F9 형식을 지킨다.** frontmatter는 `status` / `type: folder-index`
   / `tags: [folder-index]` / `date`. `## Children` 구분자는 em dash가 아니라 `:`. 인덱스 파일당
   시그니처 하나. 이 형식을 임의로 바꾸지 않는다.
 
